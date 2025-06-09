@@ -322,4 +322,8 @@ Devise.setup do |config|
     ]
     jwt.expiration_time = 24.hours.to_i
   end
+
+  config.warden do |manager|
+    manager.failure_app = CustomFailure
+  end
 end
