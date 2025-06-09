@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::API
+  include ActionController::Cookies
   respond_to :json
 
   JWT_SECRET = Rails.application.credentials[Rails.env.to_sym][:jwt_secret]
