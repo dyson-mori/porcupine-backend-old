@@ -1,14 +1,12 @@
-# Ruby on Rails 7.2
-Criar uma aplicação fullstack simples com autenticação JWT utilizando Devise no backend Rails e login manual no frontend Next.js 15, com foco em TDD em ambas as partes.
+# Teste Técnico Pleno II • Ruby on Rails 7.2
+Durante o desenvolvimento dessa aplicação, acabei criando o nome de Porcupine.
 
-## Passo a Passo
-**Primeiro passo**, instale todas as dependencias necessárias com esse comando
-```
-bundle install
-```
+### Primeiro Etapa
+Abra o `terminal` e execute `bundle install` para instalar todas as dependências do projeto.
 
-Abra o 🐳Docker e no seu terminal execute esse comando a baixo.
-```
+### Segunda Etapa
+Abra o `🐳Docker` e no seu `terminal` execute esse comando a baixo.
+```docker
   docker run --name porcupine-backend \
     -e POSTGRES_PASSWORD=senha123 \
     -e POSTGRES_USER=meuusuario \
@@ -17,28 +15,28 @@ Abra o 🐳Docker e no seu terminal execute esse comando a baixo.
     -d postgres
 ```
 
-Com o projeto e docker abertos, execute a criação do banco de dados
-```
-  rails db:create
-  rails db:migrate
+### Terceira Etapa
+Criaremos a chave para o JWT, abra o `terminal` e execute esse comando a baixo
+
+`EDITOR="code --wait" bin/rails credentials:edit`
+
+em seguida uma nova tela será aberta e você adicionará as chaves `development` e `production` duas linhas a baixo de outro `secret_key`
+```json
+  development:
+    jwt_secret: "159-753-852-963-741-852"
+
+  production:
+    jwt_secret: "741-852-963-123-456-789"
 ```
 
-Gerar um modelo para salvar os dados.
-```
-rails g model User name:string email:string senha:string
-rails db:migrate
-```
+### Quarta Etapa
+Em seguida execute o comando `rails db:migrate` para criar as tabelas no `🐳Docker`.
 
-criando as migrate
-```
-rails g migration AddNomeAndPasswordDigestToUsers nome:string password_digest:string
-rails db:migrate
-```
+### Quinta Etapa
+Execute `rails server` e pronto, o servidor será rodado na porta `3333`
 
-Criar o controller da API
-```
-rails g controller Users
-```
+`http://localhost:3333/`
+
 
 ## ✖️ Taks ✔️
 - [✔️] Registrar o usuário e retornar um token JWT.
