@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   }, defaults: { format: :json }
 
   devise_scope :user do
+    get '/auth/validate_token', to: 'auth#validate_token'
     get '/me', to: 'profile#show'
     post '/signup', to: 'users/registrations#create'
     post '/login',  to: 'users/sessions#create'
