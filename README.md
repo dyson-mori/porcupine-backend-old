@@ -48,7 +48,7 @@ Execute `rails server` e pronto, o servidor será rodado na porta `3333`, `http:
 
 ## Testes
 
-`bundle exec rspec`
+`bundle exec rspec --format documentation`
 
 ## ✖️ Taks ✔️
 - [✔️] Registrar o usuário e retornar um token JWT.
@@ -63,10 +63,6 @@ Execute `rails server` e pronto, o servidor será rodado na porta `3333`, `http:
 ## 🧪 TDD e Testes
 
 - [✔️] Rails (RSpec)
-- [✖️] Testar criação de usuário
-- [✖️] Testar login e geração de JWT
-- [✖️] Testar rota /me com e sem token
-- [✖️] Next.js (Jest + React Testing Library)
-- [✖️] Testar comportamento dos formulários (signup, login)
-- [✖️] Testar redirecionamento após login
-- [✖️] Testar acesso protegido à página /profile
+- [✔️] Testar criação de usuário
+- [✔️] Testar login e geração de JWT
+- [✔️] Testar rota /me com e sem token
