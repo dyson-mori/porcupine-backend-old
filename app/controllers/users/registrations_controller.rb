@@ -39,7 +39,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
     }, status: status
   end
 
-  # Mantenha este método se você usa `before_action :ensure_json_request`
   def ensure_json_request
     request.format = :json
   end
