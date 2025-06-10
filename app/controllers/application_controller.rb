@@ -1,8 +1,21 @@
 class ApplicationController < ActionController::API
-  # include ActionController::Cookies
+  include ActionController::Cookies
   respond_to :json
 
   JWT_SECRET = Rails.application.credentials[Rails.env.to_sym][:jwt_secret]
+
+  def current_user_from_token
+    token = cookies['porcupine-token']
+    return nil if token.blank?
+
+    begin
+      decoded_token = Warden::JWTAuth::TokenDecoder.new.call(token)
+      user_id = decoded_token['sub'] # `sub` é o padrão do devise-jwt
+      User.find_by(id: user_id)
+    rescue JWT::DecodeError, ActiveRecord::RecordNotFound
+      nil
+    end
+  end
 
   def authenticate_request!
     authorize_request
@@ -18,7 +31,7 @@ class ApplicationController < ActionController::API
     header = request.headers['Authorization']
     token = header.split(' ').last if header
 
-    puts "Valor do JWT_SECRET para debug: #{JWT_SECRET.inspect}" # Adicione este para ver o valor
+    # puts "Valor do JWT_SECRET para debug: #{JWT_SECRET.inspect}" # Adicione este para ver o valor
     if JWT_SECRET.nil? || JWT_SECRET.empty?
       render json: { errors: 'Erro de configuração: JWT_SECRET não definido ou vazio.' }, status: :internal_server_error
       return # Use 'return' para parar a execução do método.
