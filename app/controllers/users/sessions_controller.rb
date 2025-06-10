@@ -13,15 +13,6 @@ class Users::SessionsController < Devise::SessionsController
     token = request.env['warden-jwt_auth.token']
 
     if resource.persisted?
-      cookies["porcupine-token"] = {
-        value: token,
-        # httponly: true,
-        secure: Rails.env.production?,
-        same_site: :lax,
-        path: '/',
-        expires: 1.hours.from_now
-      }
-
       render json: {
         message: 'Login realizado com sucesso!',
         token: token,
