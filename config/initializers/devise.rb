@@ -315,7 +315,7 @@ Devise.setup do |config|
     jwt.secret = Rails.application.credentials[Rails.env.to_sym][:jwt_secret]
     jwt.dispatch_requests = [
       ['POST', %r{^/login$}],
-      ['POST', %r{^/users/sign_in$}],
+      ['POST', %r{^/signup$}],
     ]
     jwt.revocation_requests = [
       ['DELETE', %r{^/logout$}],
