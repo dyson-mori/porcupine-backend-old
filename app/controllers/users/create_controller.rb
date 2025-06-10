@@ -1,4 +1,4 @@
-class Users::RegistrationsController < Devise::RegistrationsController
+class Users::CreateController < Devise::RegistrationsController
   respond_to :json
   before_action :ensure_json_request
 
