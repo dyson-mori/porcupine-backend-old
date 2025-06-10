@@ -1,13 +1,13 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: {
     sessions: 'users/sessions',
-    registrations: 'users/registrations',
+    registrations: 'users/create',
   }, defaults: { format: :json }
 
   devise_scope :user do
     get '/validate_token', to: 'users#validate_token'
     get '/me', to: 'users#me'
-    post '/signup', to: 'users/registrations#create'
+    post '/signup', to: 'users/create#create'
     post '/login',  to: 'users/sessions#create'
   end
 
