@@ -5,23 +5,19 @@ Durante o desenvolvimento dessa aplicação, acabei criando o nome de Porcupine.
 Abra o `terminal` e execute `bundle install` para instalar todas as dependências do projeto.
 
 ### Segunda Etapa
-Abra o `🐳Docker` e no seu `terminal` execute esse comando a baixo.
-```docker
-  docker run --name porcupine-backend \
-    -e POSTGRES_PASSWORD=senha123 \
-    -e POSTGRES_USER=meuusuario \
-    -e POSTGRES_DB=meubanco \
-    -p 5432:5432 \
-    -d postgres
-```
+Com o `terminal` aberto, execute primeiro ```rails db:create``` e depois ```rails db:migrate```
 
 ### Terceira Etapa
-Criaremos a chave para o JWT, abra o `terminal` e execute esse comando a baixo
+Com o `terminal` aberto, execute esse comando `rails db:create RAILS_ENV=test` em seguida execute `rails db:test:prepare`.
 
-`EDITOR="code --wait" bin/rails credentials:edit`
+### Quarta Etapa
+Com o `terminal` aberto, execute nessa ordem com muita calma:
 
-em seguida uma nova tela será aberta e você adicionará as chaves `development` e `production` duas linhas a baixo de outro `secret_key`
+`EDITOR="code --wait" bin/rails credentials:edit` em seguida você adicionará suas chaves nessa ordem
+
 ```json
+  ...
+
   development:
     jwt_secret: "159-753-852-963-741-852"
 
@@ -29,20 +25,36 @@ em seguida uma nova tela será aberta e você adicionará as chaves `development
     jwt_secret: "741-852-963-123-456-789"
 ```
 
-### Quarta Etapa
-Em seguida execute o comando `rails db:migrate` para criar as tabelas no `🐳Docker`.
+volte ao `terminal` e execute `EDITOR="code --wait" rails credentials:edit --environment test` para criar as variaveis de teste
+
+```json
+  ...
+
+  development:
+    jwt_secret: "963-741-852-159-753-852"
+
+  production:
+    jwt_secret: "123-456-789-741-852-963"
+```
+
+para garantir que as migrações sejam aplicadas especificamente ao seu banco de dados de teste `bin/rails db:test:prepare`
 
 ### Quinta Etapa
-Execute `rails server` e pronto, o servidor será rodado na porta `3333`
+Em seguida execute o comando `rails db:migrate` para criar as tabelas no `🐳Docker`.
 
-`http://localhost:3333/`
+### Sexta Etapa
+Execute `rails server` e pronto, o servidor será rodado na porta `3333`, `http://localhost:3333/`
 
+
+## Testes
+
+`bundle exec rspec`
 
 ## ✖️ Taks ✔️
 - [✔️] Registrar o usuário e retornar um token JWT.
 - [✔️] Valida e retorna o JWT.
 - [✔️] Usar Devise com JWT.
-- [✖️] Implementar TDD com RSpec.
+- [✔️] Implementar TDD com RSpec.
 - [✔️] Endpoints necessários:
   - [✔️] POST /signup
   - [✔️] POST /login
@@ -50,7 +62,7 @@ Execute `rails server` e pronto, o servidor será rodado na porta `3333`
 
 ## 🧪 TDD e Testes
 
-- [✖️] Rails (RSpec)
+- [✔️] Rails (RSpec)
 - [✖️] Testar criação de usuário
 - [✖️] Testar login e geração de JWT
 - [✖️] Testar rota /me com e sem token
