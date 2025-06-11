@@ -1,4 +1,6 @@
 class Users::CreateController < Devise::RegistrationsController
+  include JsonErrorResponder
+
   respond_to :json
   before_action :ensure_json_request
 
@@ -10,7 +12,7 @@ class Users::CreateController < Devise::RegistrationsController
         message: 'Usuário registrado com sucesso!',
       }, status: :created
     else
-      render_error(422, "Unprocessable Entity", "Algo deu de errado ao tentar criar o usuário!", resource)
+      json_api_error_response(422, "Unprocessable Entity", "Algo deu de errado ao tentar criar o usuário!")
     end
   end
 
@@ -22,21 +24,10 @@ class Users::CreateController < Devise::RegistrationsController
 
   def respond_with(resource, _opts = {})
     if resource.persisted?
-      render json: {
-        message: 'Usuário registrado com sucesso!'
-      }, status: :created
+      render json: { message: 'Usuário registrado com sucesso!' }, status: :created
     else
-      render_error(422, "Unprocessable Entity", "Algo deu de errado! - respond_with", resource)
+      json_api_error_response(422, "Unprocessable Entity", "Algo deu de errado! - respond_with")
     end
-  end
-
-  def render_error(status, status_text, message, resource)
-    render json: {
-      status: status,
-      statusText: status_text,
-      message: message,
-      errors: resource.errors.full_messages
-    }, status: status
   end
 
   def ensure_json_request

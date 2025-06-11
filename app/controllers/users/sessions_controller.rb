@@ -1,4 +1,6 @@
 class Users::SessionsController < Devise::SessionsController
+  include JsonErrorResponder
+
   respond_to :json
 
   def create
@@ -27,17 +29,8 @@ class Users::SessionsController < Devise::SessionsController
         token: token,
       }, status: :ok
     else
-      render_error(422, "Unprocessable Entity", "Algo deu de errado ao tentar criar o usuário!", resource)
+      json_api_error_response(422, "Unprocessable Entity", "Algo deu de errado ao tentar criar o usuário!")
     end
-  end
-
-  def render_error(status, status_text, message, resource)
-    render json: {
-      status: status,
-      statusText: status_text,
-      message: message,
-      errors: resource.errors.full_messages
-    }, status: status
   end
 
   def respond_to_on_destroy
