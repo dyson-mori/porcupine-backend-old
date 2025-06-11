@@ -19,8 +19,8 @@ class Users::SessionsController < Devise::SessionsController
       httpOnly: true,
       secure: Rails.env.production?,
       same_site: :lax,
-      # path: '/profile',
-      expires: 1.hour.from_now
+      path: '/profile',
+      expires: 2.minutes.from_now
     }
 
     if resource.persisted?
@@ -33,11 +33,4 @@ class Users::SessionsController < Devise::SessionsController
     end
   end
 
-  def respond_to_on_destroy
-    render json: {
-      status: 200,
-      statusText: 'OK',
-      message: 'Logout realizado com sucesso!'
-    }, status: :ok
-  end
 end
