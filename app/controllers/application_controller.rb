@@ -2,7 +2,7 @@ class ApplicationController < ActionController::API
   include ActionController::Cookies
   respond_to :json
 
-  JWT_SECRET = Rails.application.credentials[Rails.env.to_sym][:jwt_secret]
+  JWT_SECRET = Rails.application.credentials[:jwt_secret]
 
   def current_user_from_token
     token = cookies['porcupine-token']
