@@ -1,41 +1,21 @@
 # Teste Técnico Pleno II • Ruby on Rails 7.2
 Durante o desenvolvimento dessa aplicação, acabei criando o nome de Porcupine.
 
-### Primeiro Etapa
+### Instalando os Pacotes
 Abra o `terminal` e execute `bundle install` para instalar todas as dependências do projeto.
 
-### Segunda Etapa
-Com o `terminal` aberto, execute primeiro ```rails db:create``` e depois ```rails db:migrate```
+### Criando o Banco de Dados
+Com o `terminal` aberto, execute primeiro `rails db:create` e depois `rails db:migrate`.
 
-### Terceira Etapa
+### Criando Chaves de Segurança
+Com o `terminal` aberto, execute nessa ordem:
+  - `EDITOR="code --wait" rails credentials:edit --environment production` e será aberto uma tela e você adicionará `jwt_secret: "632-874-698-412-789-123-456-965"`
+
+### Criando o Banco para Testes
 Com o `terminal` aberto, execute esse comando `rails db:create RAILS_ENV=test` em seguida execute `rails db:test:prepare`.
 
-### Quarta Etapa
-Com o `terminal` aberto, execute nessa ordem com muita calma:
-
-`EDITOR="code --wait" bin/rails credentials:edit` em seguida você adicionará suas chaves nessa ordem
-
-```json
-  ...
-
-  development:
-    jwt_secret: "159-753-852-963-741-852"
-
-  production:
-    jwt_secret: "741-852-963-123-456-789"
-```
-
-volte ao `terminal` e execute `EDITOR="code --wait" rails credentials:edit --environment test` para criar as variaveis de teste
-
-```json
-  ...
-
-  development:
-    jwt_secret: "963-741-852-159-753-852"
-
-  production:
-    jwt_secret: "123-456-789-741-852-963"
-```
+volte ao `terminal` e execute `EDITOR="code --wait" rails credentials:edit --environment test` para criar as variáveis de teste
+jwt_secret: "963-741-852-159-753-852"
 
 para garantir que as migrações sejam aplicadas especificamente ao seu banco de dados de teste `bin/rails db:test:prepare`
 
